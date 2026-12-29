@@ -13,6 +13,7 @@ const EASE = [0.22, 0.61, 0.36, 1] as const;
 export function Reveal({ delay = 0, children, ...props }: RevealProps) {
   return (
     <motion.div
+      data-reveal
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}

@@ -3,25 +3,22 @@
 @tailwind utilities;
 
 /* ============================================================
-   Design system — couleurs UNIES (aucun dégradé linéaire)
-   Typo : Space Grotesk (titres) / Hanken Grotesk (texte) / JetBrains Mono (détails)
+   « Salle des machines » : monde en pixel art, sombre uniquement, aucun arrondi
+   Typo : Pixelify Sans (titres courts) / Hanken Grotesk (texte, prix, titres longs) / JetBrains Mono (détails)
    ============================================================ */
 
 @layer base {
   :root {
-    /* accent — terracotta raffiné */
-    --accent: #c2703d;
+    --accent-fill: #a85a2b; /* fond des boutons : 5:1 avec le blanc */
     --accent-ink: #ffffff;
     --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
     --accent-line: color-mix(in srgb, var(--accent) 38%, transparent);
 
     --ease: cubic-bezier(.22, .61, .36, 1);
-    --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
   }
 
-  /* Thème sombre (par défaut) */
-  :root,
-  .dark {
+  :root {
+    color-scheme: dark;
     --bg: #0a0b0d;
     --bg-2: #101216;
     --bg-3: #161a20;
@@ -30,28 +27,25 @@
     --line-2: rgba(255, 255, 255, .14);
     --text: #f3f5f8;
     --text-2: #a7b0bc;
-    --text-3: #6b7482;
-    --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
-  }
-
-  /* Thème clair */
-  .light {
-    --bg: #f6f5f2;
-    --bg-2: #ffffff;
-    --bg-3: #efece6;
-    --bg-inv: #101216;
-    --line: rgba(16, 18, 22, .10);
-    --line-2: rgba(16, 18, 22, .18);
-    --text: #14161a;
-    --text-2: #4d555f;
-    --text-3: #8b939d;
-    --shadow: 0 24px 60px -28px rgba(16, 18, 22, .22);
+    --text-3: #838d9b;
+    --accent: #c2703d;
+    --accent-inv: #a85a2b;
+    --code-str: #7ec699;
+    --line-3: #39404b;
+    --shadow: 8px 8px 0 0 rgba(0, 0, 0, .5);
   }
 
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 84px;
     overflow-x: clip;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   body {
@@ -74,7 +68,7 @@
   }
 
   ::selection {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--accent-ink);
   }
 }
@@ -87,8 +81,17 @@
   .display {
     font-family: var(--font-display);
     font-weight: 600;
-    line-height: 1.02;
+    line-height: 1.08;
+    font-variant-ligatures: none;
+  }
+
+  /* Titles too long for the pixel font. */
+  .headline {
+    font-family: var(--font-body);
+    font-weight: 700;
+    line-height: 1.08;
     letter-spacing: -.02em;
+    text-wrap: balance;
   }
 
   .eyebrow {
@@ -104,8 +107,8 @@
   }
   .eyebrow::before {
     content: "";
-    width: 22px;
-    height: 1px;
+    width: 8px;
+    height: 8px;
     background: var(--accent);
   }
   .eyebrow.center {
@@ -113,36 +116,46 @@
   }
   .eyebrow.center::after {
     content: "";
-    width: 22px;
-    height: 1px;
+    width: 8px;
+    height: 8px;
     background: var(--accent);
   }
 
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 font-semibold text-[.97rem] px-6 py-3.5 rounded-full border whitespace-nowrap;
-    font-family: var(--font-body);
-    border-color: transparent;
-    transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+  /* Pixel frame: four straight edges and no corner, so the corners read as cut by one pixel.
+     Custom properties resolve where they are declared, hence the list instead of :root. */
+  .btn, .card, .room-sign span {
+    --notch: 0 -3px 0 0 var(--edge), 0 3px 0 0 var(--edge), -3px 0 0 0 var(--edge), 3px 0 0 0 var(--edge);
   }
-  .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--accent); color: var(--accent-ink); }
-  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
-  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
-  .btn-ghost:hover { border-color: var(--text-3); background: var(--bg-2); }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-[.97rem] px-6 py-3.5 whitespace-nowrap;
+    --edge: var(--line-3);
+    font-family: var(--font-body);
+    box-shadow: var(--notch);
+  }
+  .btn:active { transform: translateY(3px); }
+  .btn-primary {
+    --edge: #5c2a14;
+    background: var(--accent-fill);
+    color: var(--accent-ink);
+    box-shadow: var(--notch), inset 0 3px 0 0 #c2703d, inset 0 -3px 0 0 #8a4420;
+  }
+  .btn-primary:active { box-shadow: var(--notch), inset 0 3px 0 0 #8a4420; }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent-fill) 88%, #000); }
+  .btn-ghost { background: var(--bg-2); color: var(--text); }
+  .btn-ghost:hover { --edge: var(--text-3); background: var(--bg-3); }
   .btn-block { width: 100%; }
   .btn .arrow { transition: transform .2s var(--ease); display: inline-block; }
   .btn:hover .arrow { transform: translateX(3px); }
 
   .card {
     background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: 18px;
+    --edge: #262b33;
+    box-shadow: var(--notch);
     padding: 32px;
-    transition: border-color .25s var(--ease), transform .25s var(--ease), background .25s var(--ease);
   }
   .card-hover:hover {
-    border-color: var(--line-2);
-    transform: translateY(-3px);
+    --edge: var(--accent-fill);
   }
 
   .tag {
@@ -152,7 +165,6 @@
     font-family: var(--font-mono);
     font-size: .78rem;
     padding: 6px 12px;
-    border-radius: 999px;
     border: 1px solid var(--line-2);
     color: var(--text-2);
     background: var(--bg-2);
@@ -164,7 +176,6 @@
     background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
     background-size: 14px 14px;
     border: 1px solid var(--line);
-    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -178,7 +189,6 @@
     letter-spacing: .04em;
     background: var(--bg-2);
     padding: 6px 12px;
-    border-radius: 999px;
     border: 1px solid var(--line);
   }
 
@@ -188,20 +198,19 @@
     gap: 8px;
     padding: 9px 15px;
     border: 1px solid var(--line);
-    border-radius: 8px;
     background: var(--bg-2);
     font-size: .9rem;
     color: var(--text);
     transition: border-color .2s, background .2s;
   }
   .chip:hover { border-color: var(--accent-line); background: var(--accent-soft); }
-  .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .badge-dot { width: 7px; height: 7px; background: var(--accent); display: inline-block; }
 }
 
 @layer utilities {
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { @apply bg-transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb { background: var(--line-2); }
 
   .text-balance { text-wrap: balance; }
 
@@ -209,41 +218,125 @@
   .text-faint { color: var(--text-3); }
 }
 
-/* ---------- Reveal-on-scroll (mirrors design's scroll reveal) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-  .reveal.in { opacity: 1; transform: none; }
-}
-
 /* ---------- Hero availability pulse ---------- */
-.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; position: relative; }
+.pulse-dot { width: 8px; height: 8px; background: #22c55e; position: relative; }
 .pulse-dot::after {
   content: "";
   position: absolute;
   inset: -4px;
-  border-radius: 50%;
   border: 1px solid #22c55e;
   opacity: .5;
-  animation: pulse-ring 2.4s var(--ease) infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-dot::after { animation: pulse-ring 2.4s var(--ease) infinite; }
 }
 @keyframes pulse-ring {
   0% { transform: scale(.6); opacity: .7; }
   100% { transform: scale(1.8); opacity: 0; }
 }
 
-/* ---------- FAQ accordion ---------- */
-.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s var(--ease); }
+/* ---------- Pixel icons ---------- */
+.pixel-icon { flex: none; display: block; }
+.px-ink { fill: currentColor; }
+.px-dim { fill: currentColor; opacity: .4; }
+.px-accent { fill: var(--accent); }
 
-/* ---------- Pinned parallax intro (hero) ----------
-   Default: normal hero, no mask. The pinned zoom-reveal only runs on
-   tall-enough desktop screens with motion allowed (same query as Hero.tsx). */
-.intro-sticky { padding: 148px 0 96px; }
-.intro-mask, .intro-hint { display: none; }
+/* Everything moves in steps, never eased: that is what makes it read as pixel art. */
+@keyframes px-blink { 0%, 24% { opacity: .2; } 25%, 100% { opacity: 1; } }
+@keyframes px-rise { from { transform: translateY(1px); } to { transform: translateY(-3px); } }
+@keyframes energy-core { to { background-position-x: -5376px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.card-hover, .px-hover):is(:hover, :focus-within) .px-seq { animation: px-blink 1.2s step-end infinite; }
+  :is(.card-hover, .px-hover):is(:hover, :focus-within) .px-up { animation: px-rise .8s steps(4, jump-none) infinite; }
+  .px-seq.px-seq-2 { animation-delay: .2s !important; }
+  .px-seq.px-seq-3 { animation-delay: .4s !important; }
+  /* No hover on touch screens: the icons run slowly by themselves. */
+  @media (hover: none) {
+    .px-seq { animation: px-blink 2.8s step-end infinite; }
+    .px-up { animation: px-rise 2s steps(4, jump-none) infinite; }
+  }
+}
+
+/* Sprite sheet: 24 frames of 112x100, shown at 2x. */
+.energy-core {
+  width: 224px;
+  height: 200px;
+  background: #101216 url('/pixel/energy-core.png') -1120px 0 / 5376px 200px no-repeat;
+  image-rendering: pixelated;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .energy-core { background-position-x: 0; animation: energy-core 2.4s steps(24) infinite; }
+}
+
+/* ---------- Pixel scenes ---------- */
+.pixel-canvas { display: block; image-rendering: pixelated; }
+
+/* The wall behind the text of a room: panel seams, barely lighter than the paint. */
+.room {
+  --seam: rgba(255, 255, 255, .02);
+  background-image: linear-gradient(90deg, var(--seam) 3px, transparent 3px), linear-gradient(var(--seam) 3px, transparent 3px);
+  background-size: 144px 144px;
+}
+.room-security, .room-exit { background-color: #0d0f13; background-size: 72px 72px; }
+.room-database { background-size: 100% 48px; }
+.room-workshop { background-color: #0d0f13; background-size: 192px 96px; }
+.room-banner { position: relative; overflow: hidden; }
+.room-sign { position: absolute; left: 0; right: 0; bottom: 6px; }
+.room-sign span {
+  --edge: var(--line-3);
+  display: inline-block; padding: 5px 14px; background: #0a0b0d; box-shadow: var(--notch);
+  font-family: var(--font-display); font-size: 1.05rem; line-height: 1.2; color: #f0ad7a;
+}
+
+/* ---------- The request on its cable (wide screens) ---------- */
+.side-cable { display: none; }
+@media (min-width: 1400px) {
+  .side-cable {
+    display: block; position: fixed; z-index: 50; left: 33px; top: 120px; bottom: 60px; width: 3px;
+    background: #3a1a0c; opacity: 0; pointer-events: none;
+  }
+  .side-cable[data-on] { opacity: 1; }
+  .side-cable i { position: absolute; left: -3px; width: 9px; height: 9px; background: #262b33; }
+  .side-cable i[data-on] { background: var(--accent-fill); }
+  .side-cable b {
+    position: absolute; left: -6px; top: round(calc(var(--at, 0) * 100%), 3px); width: 15px; height: 15px; margin-top: -3px;
+    background: #fbd3b0; box-shadow: inset 0 0 0 3px #d98650, 0 -9px 0 -6px #d98650, 0 -15px 0 -6px #8a4420;
+  }
+}
+
+/* ---------- Pinned intro (hero) ----------
+   Default: normal hero with the trip playing in a strip under it. The scroll-driven
+   scene only runs on tall-enough desktop screens with motion allowed (same query as Hero.tsx). */
+.intro-sticky { padding: 136px 0 0; }
+.intro-scene { display: none; }
+.journey-strip { margin-top: 64px; overflow: hidden; }
 @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-  .intro-pin { height: 200vh; }
+  .intro-pin { height: 300vh; }
   .intro-sticky {
     position: sticky; top: 0; height: 100vh; overflow: hidden;
     display: flex; align-items: center; padding: 72px 0 0;
   }
-  .intro-mask, .intro-hint { display: block; }
+  .journey-strip { display: none; }
+  /* The pinned hero cannot scroll, so it has to fit laptop screens under the 72px nav. */
+  @media (max-height: 859px) {
+    #heroContent h1 { font-size: 2.65rem; margin-bottom: 16px; }
+    #heroContent .hero-lead { font-size: 1.05rem; margin-bottom: 28px; }
+    #heroContent .hero-stats { margin-top: 28px; }
+  }
+  .intro-scene { display: block; position: absolute; inset: 0; z-index: 5; overflow: hidden; }
+  .intro-caption {
+    position: absolute; left: 0; right: 0; top: 17vh; padding: 0 24px; text-align: center;
+    font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 3.1rem); line-height: 1.1;
+    text-shadow: 3px 3px 0 #0a0b0d; opacity: 0;
+  }
+  .intro-caption[data-on] { opacity: 1; }
+  [data-leaving] :is(.intro-caption, .intro-hint) { opacity: 0; }
+  .intro-hint {
+    position: absolute; left: 0; right: 0; bottom: 34px; text-align: center;
+    font-family: var(--font-mono); font-size: .85rem; color: var(--text-2);
+  }
+  .intro-skip { position: absolute; right: 28px; bottom: 24px; }
+  /* The scene has dissolved: let the page under it be used. */
+  [data-arrived] .intro-scene { visibility: hidden; }
 }

@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
 import { siteConfig } from '@/config/site';
-import { HiOutlineArrowUpRight } from 'react-icons/hi2';
+import PixelIcon from '@/components/pixel/PixelIcon';
 
 export function Projects() {
   const projects = siteConfig.featuredProjects.slice(0, 6);
@@ -36,12 +36,12 @@ export function Projects() {
                 <span className="font-mono text-[.72rem] uppercase tracking-[.08em]" style={{ color: 'var(--accent)' }}>{p.label}</span>
               )}
               <div className="flex items-center justify-between gap-4">
-                <h3 className="font-display font-semibold text-[1.18rem]">{p.name}</h3>
+                <h3 className="font-semibold text-[1.18rem]">{p.name}</h3>
                 <span
-                  className="transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   style={{ color: 'var(--text-3)' }}
                 >
-                  <HiOutlineArrowUpRight className="w-5 h-5 group-hover:text-[var(--accent)]" />
+                  <span className="block group-hover:text-[var(--accent)]"><PixelIcon name="external" size={20} /></span>
                 </span>
               </div>
               <p className="text-[.93rem]" style={{ color: 'var(--text-2)' }}>{p.description}</p>

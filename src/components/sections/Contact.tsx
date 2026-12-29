@@ -5,9 +5,7 @@ import emailjs from '@emailjs/browser';
 import { ContactForm } from '@/types';
 import { siteConfig } from '@/config/site';
 import { Reveal } from '@/components/ui/Reveal';
-import { HiMail, HiArrowRight } from 'react-icons/hi';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { SiUpwork } from 'react-icons/si';
+import PixelIcon from '@/components/pixel/PixelIcon';
 
 const PROJECT_TYPES = [
   'New multi-tenant SaaS backend',
@@ -18,10 +16,10 @@ const PROJECT_TYPES = [
 ];
 
 const LINKS = [
-  { icon: SiUpwork, k: 'Upwork', v: 'Hire me on Upwork', href: siteConfig.links.upwork },
-  { icon: HiMail, k: 'Email', v: siteConfig.links.email, href: `mailto:${siteConfig.links.email}` },
-  { icon: FaGithub, k: 'GitHub', v: 'github.com/Cheikh-Nakamoto', href: siteConfig.links.github },
-  { icon: FaLinkedin, k: 'LinkedIn', v: 'Professional profile', href: siteConfig.links.linkedin },
+  { icon: 'briefcase' as const, k: 'Upwork', v: 'Hire me on Upwork', href: siteConfig.links.upwork },
+  { icon: 'mail' as const, k: 'Email', v: siteConfig.links.email, href: `mailto:${siteConfig.links.email}` },
+  { icon: 'branch' as const, k: 'GitHub', v: 'github.com/Cheikh-Nakamoto', href: siteConfig.links.github },
+  { icon: 'person' as const, k: 'LinkedIn', v: 'Professional profile', href: siteConfig.links.linkedin },
 ];
 
 export function Contact() {
@@ -69,7 +67,7 @@ export function Contact() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const inputClass = 'font-sans text-[.98rem] rounded-xl px-[15px] py-[13px] border outline-none transition-colors';
+  const inputClass = 'font-sans text-[.98rem] rounded-xl px-[15px] py-[13px] border transition-colors';
   const inputStyle = { background: 'var(--bg-2)', borderColor: 'var(--line-2)', color: 'var(--text)' } as const;
 
   return (
@@ -83,23 +81,21 @@ export function Contact() {
               A few lines are enough: what the product does, who your customers are, and where the backend is today. I reply within 24 hours (GMT) and tell you honestly if I’m the right fit.
             </p>
             <div className="flex flex-col gap-3">
-              {LINKS.map(({ icon: Icon, k, v, href }) => (
+              {LINKS.map(({ icon, k, v, href }) => (
                 <a
                   key={k}
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="flex items-center gap-4 rounded-xl border p-5 transition-all duration-200 hover:translate-x-1"
+                  className="px-hover flex items-center gap-4 border p-5 transition-colors hover:!border-[var(--accent)]"
                   style={{ borderColor: 'var(--line)', background: 'var(--bg-2)' }}
                 >
-                  <span className="flex-none w-[42px] h-[42px] rounded-lg border grid place-items-center" style={{ borderColor: 'var(--line-2)', color: 'var(--text)' }}>
-                    <Icon className="w-5 h-5" />
-                  </span>
+                  <PixelIcon name={icon} size={32} />
                   <span>
                     <span className="block font-mono text-[.74rem] uppercase tracking-[.06em]" style={{ color: 'var(--text-3)' }}>{k}</span>
                     <span className="font-semibold text-[.98rem]">{v}</span>
                   </span>
-                  <HiArrowRight className="ml-auto w-4 h-4" style={{ color: 'var(--text-3)' }} />
+                  <span className="ml-auto" style={{ color: 'var(--text-3)' }}><PixelIcon name="arrow" size={20} /></span>
                 </a>
               ))}
             </div>
@@ -130,11 +126,11 @@ export function Contact() {
               <button type="submit" disabled={status === 'loading'} className="btn btn-primary btn-block disabled:opacity-50">
                 {status === 'loading' ? 'Sending…' : <>Send message <span className="arrow">→</span></>}
               </button>
-              <p className="font-mono text-center text-[.78rem] mt-3.5" style={{ color: status === 'error' ? 'var(--accent)' : status === 'success' ? 'var(--accent)' : 'var(--text-3)' }}>
+              <p role="status" className="font-mono text-center text-[.78rem] mt-3.5" style={{ color: status === 'error' ? 'var(--accent)' : status === 'success' ? 'var(--accent)' : 'var(--text-3)' }}>
                 {status === 'success'
                   ? 'Thanks! I’ll reply within 24 hours.'
                   : status === 'error'
-                    ? 'Email is not configured, please write to me directly.'
+                    ? `Message not sent. Please write to ${siteConfig.links.email}`
                     : 'Reply within 24h, your details stay confidential'}
               </p>
             </form>

@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { Hanken_Grotesk, JetBrains_Mono, Pixelify_Sans } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/contexts/ThemeContext';
 import { siteConfig } from '@/config/site';
 
-const display = Space_Grotesk({
+const display = Pixelify_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-display',
@@ -22,7 +21,15 @@ const mono = JetBrains_Mono({
   variable: '--font-mono',
 });
 
+// Absolute base of social links: the configured domain, else the one Vercel gives the project.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000');
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: siteConfig.title,
   description: siteConfig.description,
   keywords: [
@@ -43,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: siteConfig.links.github,
+    url: '/',
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.name,
@@ -62,9 +69,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`dark ${display.variable} ${body.variable} ${mono.variable}`}>
+      <head>
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body className="font-sans">
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
       </body>
     </html>
   );

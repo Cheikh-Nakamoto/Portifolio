@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
 
 const FACTS = [
@@ -15,13 +16,13 @@ export function About() {
       <div className="container-px">
         <div className="grid grid-cols-1 md:grid-cols-[.9fr_1.1fr] gap-12 lg:gap-20 items-center">
           <Reveal>
-            <div className="ph aspect-[4/5] rounded-[18px]">
-              <img className="w-full h-full object-cover" src="/portrait.jpg" alt="Cheikh Mounirou Coly Diouf" />
+            <div className="ph aspect-[4/5]">
+              <Image className="object-cover" src="/portrait.jpg" alt="Cheikh Mounirou Coly Diouf" fill sizes="(max-width: 768px) 100vw, 45vw" />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
             <span className="eyebrow">About me</span>
-            <h2 className="display text-[clamp(2rem,4vw,3.1rem)] my-4 mb-6">
+            <h2 className="headline text-[clamp(1.8rem,3.4vw,2.7rem)] my-4 mb-6">
               Hi, I&apos;m Cheikh. I build the part of your SaaS your users never see, but always feel.
             </h2>
             <p className="text-[clamp(1.05rem,1.7vw,1.32rem)] leading-relaxed mb-4" style={{ color: 'var(--text-2)' }}>
@@ -37,7 +38,7 @@ export function About() {
               {FACTS.map((f) => (
                 <div key={f.k}>
                   <div className="font-mono text-[.74rem] tracking-[.1em] uppercase" style={{ color: 'var(--text-3)' }}>{f.k}</div>
-                  <div className="font-display font-semibold mt-1">{f.v}</div>
+                  <div className="font-semibold mt-1">{f.v}</div>
                 </div>
               ))}
             </div>
