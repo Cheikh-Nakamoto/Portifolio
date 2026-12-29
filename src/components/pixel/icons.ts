@@ -308,8 +308,306 @@ XX.....uu......X
 ................
 ......----......
 ................`,
+  tenants: `
+.......XX.......
+.......XX.......
+.......XX.......
+XXXXXX.XX.XXXXXX
+X....X.XX.X....X
+X.11.X.XX.X.--.X
+X.11.X.XX.X.--.X
+X....X.XX.X....X
+XXXXXX.XX.XXXXXX
+X....X.XX.X....X
+X.11.X.XX.X.--.X
+X.11.X.XX.X.--.X
+X....X.XX.X....X
+XXXXXX.XX.XXXXXX
+.......XX.......
+.......XX.......`,
+  roles: `
+......XXXX......
+.....X.11.X.....
+.....X.11.X.....
+......XXXX......
+.......XX.......
+.......XX.......
+..XXXXXXXXXXXX..
+..X....XX....X..
+..X....XX....X..
+.XXX..XXXX..XXX.
+X...XX....XX...X
+X.2.XX.2..XX.2.X
+X...XX....XX...X
+.XXX..XXXX..XXX.
+................
+.---..----..---.`,
+  growth: `
+............uu..
+...........uuuu.
+..........uuuuuu
+............uu..
+............uu..
+................
+...........XXXX.
+...........X..X.
+......XXXX.X..X.
+......X..X.X..X.
+.XXXX.X..X.X..X.
+.X..X.X..X.X..X.
+.X..X.X..X.X..X.
+.X..X.X..X.X..X.
+XXXXXXXXXXXXXXXX
+----------------`,
+  chat: `
+................
+.XXXXXXXXXXXXXX.
+XX............XX
+X..............X
+X.---------....X
+X..............X
+X...11..22..33.X
+X...11..22..33.X
+X..............X
+XX............XX
+.XXX..XXXXXXXXX.
+...X..X.........
+...X.X..........
+...XX...........
+...X............
+................`,
+  plan: `
+.XXXXXXXXXXXX...
+.X..........XX..
+.X.11.-----.XXX.
+.X.11.........X.
+.X............X.
+.X.22.------..X.
+.X.22.........X.
+.X............X.
+.X.33.-----...X.
+.X.33.........X.
+.X............X.
+.X.--------...X.
+.X............X.
+.X.-----......X.
+.X............X.
+.XXXXXXXXXXXXXX.`,
+  build: `
+..XXXXXXXX......
+.XXXXXXXXXXX....
+.XXXXXXXXXXXX...
+.XXXXXXXX..XX...
+.....oo.........
+.....oo.........
+.....oo.........
+.....oo.........
+.....oo......1..
+.....oo....2....
+.....oo.......3.
+.....oo.........
+XXXXXXXXXXXXXXXX
+X..------------X
+XXXXXXXXXXXXXXXX
+..XX........XX..`,
+  handover: `
+.......uu.......
+......uuuu......
+.....uuuuuu.....
+.......uu.......
+.......uu.......
+................
+.XXXXX....XXXXX.
+.X............X.
+.X..--------..X.
+.X............X.
+.XXXXXXXXXXXXXX.
+.X.....XX.....X.
+.X.....XX.....X.
+.X............X.
+.X............X.
+.XXXXXXXXXXXXXX.`,
+  briefcase: `
+................
+.....XXXXXX.....
+.....X....X.....
+.....X....X.....
+XXXXXXXXXXXXXXXX
+X..............X
+X..............X
+X..............X
+XXXXXX.11.XXXXXX
+X.....X11X.....X
+X......XX......X
+X..............X
+X..............X
+X.------------.X
+XXXXXXXXXXXXXXXX
+................`,
+  mail: `
+................
+................
+XXXXXXXXXXXXXXXX
+XX............XX
+X.X..........X.X
+X..X........X..X
+X...X......X...X
+X....X.11.X....X
+X.....X11X.....X
+X......XX......X
+X..............X
+X.----....----.X
+X..............X
+XXXXXXXXXXXXXXXX
+................
+................`,
+  branch: `
+..XXX......XXX..
+.XX.XX....XX.XX.
+.X.1.X....X.2.X.
+.XX.XX....XX.XX.
+..XXX......XXX..
+...X........X...
+...X........X...
+...X.......XX...
+...X......XX....
+...XXXXXXXX.....
+...X............
+..XXX...........
+.XX.XX..........
+.X.3.X..........
+.XX.XX..........
+..XXX...........`,
+  person: `
+.....XXXXXX.....
+....XX....XX....
+....X......X....
+....X.1..1.X....
+....X......X....
+....X..--..X....
+....XX....XX....
+.....XXXXXX.....
+.......XX.......
+..XXXXXXXXXXXX..
+.XX....oo....XX.
+XX.....oo.....XX
+X......oo......X
+X......oo......X
+X..............X
+XXXXXXXXXXXXXXXX`,
+  medal: `
+.XXXX......XXXX.
+.X..XX....XX..X.
+..X..XX..XX..X..
+..XX..XXXX..XX..
+...XX..XX..XX...
+....XXXXXXXX....
+...XX......XX...
+..XX...11...XX..
+..X....11....X..
+..X..222222..X..
+..X...2222...X..
+..X...3..3...X..
+..XX..3..3..XX..
+...XX......XX...
+....XXXXXXXX....
+................`,
+  cap: `
+................
+.......XX.......
+.....XXXXXX.....
+...XXXXXXXXXX...
+.XXXXXXXXXXXXXX.
+XXXXXXXXXXXXXXXX
+.XXXXXXXXXXXXXo.
+...XXXXXXXXXX.o.
+...X.XXXXXX.X.o.
+...X...XX...X.o.
+...X........X.1.
+...X........X111
+...XX......XX111
+....XXXXXXXX.2.2
+................
+................`,
+  code: `
+XXXXXXXXXXXXXXXX
+X.o.o.o........X
+XXXXXXXXXXXXXXXX
+X..............X
+X...XX....XX...X
+X..XX......XX..X
+X.XX...11...XX.X
+X.X....11....X.X
+X.XX..22....XX.X
+X..XX.22...XX..X
+X...XX....XX...X
+X..............X
+X.-----........X
+X..............X
+XXXXXXXXXXXXXXXX
+................`,
+} as const;
+
+/** Small signs of the interface, 10x10. */
+export const UI_ICONS = {
+  check: `
+..........
+........oo
+.......ooo
+......ooo.
+oo...ooo..
+ooo.ooo...
+.ooooo....
+..ooo.....
+...o......
+..........`,
+  arrow: `
+..........
+.....X....
+.....XX...
+.....XXX..
+XXXXXXXXX.
+XXXXXXXXX.
+.....XXX..
+.....XX...
+.....X....
+..........`,
+  external: `
+..XXXXXXXX
+........XX
+.......X.X
+......X..X
+.....X...X
+....X....X
+...X.....X
+..X......X
+.X........
+X.........`,
+  menu: `
+..........
+XXXXXXXXXX
+XXXXXXXXXX
+..........
+XXXXXXXXXX
+XXXXXXXXXX
+..........
+XXXXXXXXXX
+XXXXXXXXXX
+..........`,
+  close: `
+XX......XX
+XXX....XXX
+.XXX..XXX.
+..XXXXXX..
+...XXXX...
+...XXXX...
+..XXXXXX..
+.XXX..XXX.
+XXX....XXX
+XX......XX`,
 } as const;
 
 export type StackIcon = keyof typeof STACK_ICONS;
 export type SectionIcon = keyof typeof SECTION_ICONS;
-export type PixelIconName = StackIcon | SectionIcon;
+export type UiIcon = keyof typeof UI_ICONS;
+export type PixelIconName = StackIcon | SectionIcon | UiIcon;

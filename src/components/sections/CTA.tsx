@@ -9,12 +9,12 @@ export function CTA() {
     <section className="py-20 md:py-24">
       <div className="container-px">
         <Reveal
-          className="rounded-[26px] py-20 px-8 md:px-16 text-center"
+          className="py-20 px-8 md:px-16 text-center"
           style={{ background: 'var(--bg-inv)', color: 'var(--bg)' }}
         >
           <div className="energy-core mx-auto mb-8" aria-hidden="true" />
           <span className="eyebrow center" style={{ color: 'var(--accent-inv)' }}>Available for new projects</span>
-          <h2 className="display text-[clamp(2rem,4vw,3.1rem)] mt-4 mb-5" style={{ color: 'var(--bg)' }}>
+          <h2 className="headline text-[clamp(1.8rem,3.4vw,2.7rem)] mt-4 mb-5" style={{ color: 'var(--bg)' }}>
             Building a SaaS?<br />Let’s get the backend right.
           </h2>
           <p className="text-[clamp(1.05rem,1.7vw,1.32rem)] mx-auto mb-10 max-w-[560px]" style={{ color: 'color-mix(in srgb, var(--bg) 60%, var(--bg-inv))' }}>

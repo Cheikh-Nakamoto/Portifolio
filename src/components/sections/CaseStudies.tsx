@@ -88,7 +88,7 @@ export function CaseStudies() {
       <div className="container-px">
         <Reveal className="max-w-[760px] mb-16">
           <span className="eyebrow">Case studies</span>
-          <h2 className="display text-[clamp(2rem,4vw,3.1rem)] mt-4">Have I done this before? Yes, here’s how.</h2>
+          <h2 className="headline text-[clamp(1.8rem,3.4vw,2.7rem)] mt-4">Have I done this before? Yes, here’s how.</h2>
           <p className="text-[clamp(1.05rem,1.7vw,1.32rem)] mt-4" style={{ color: 'var(--text-2)' }}>
             Every project is labelled honestly: client work, live product or personal project.
           </p>
@@ -104,7 +104,7 @@ export function CaseStudies() {
                 {'video' in c && c.video ? (
                   <figure className="flex flex-col items-center gap-3">
                     <video
-                      className="w-full max-w-[320px] aspect-[9/16] rounded-[22px] border object-cover"
+                      className="w-full max-w-[320px] aspect-[9/16] border object-cover"
                       style={{ borderColor: 'var(--line-2)', background: 'var(--bg-3)', boxShadow: 'var(--shadow)' }}
                       src={c.video.src}
                       poster={c.video.poster}
@@ -123,7 +123,7 @@ export function CaseStudies() {
                 <div className="flex flex-wrap gap-x-4 gap-y-1 items-center mb-4 font-mono text-[.78rem]" style={{ color: 'var(--text-3)' }}>
                   <span style={{ color: 'var(--accent)' }}>{c.sector}</span> <span>{c.label}</span>
                 </div>
-                <h3 className="font-display font-semibold text-[1.6rem] tracking-tight mb-5">{c.title}</h3>
+                <h3 className="font-semibold text-[1.6rem] tracking-tight mb-5">{c.title}</h3>
                 {'link' in c && c.link && (
                   <a href={c.link} target="_blank" rel="noopener noreferrer" className="inline-block mb-5 font-mono text-[.85rem] underline underline-offset-4" style={{ color: 'var(--accent)' }}>
                     Visit {c.link.replace('https://', '')} ↗
@@ -140,7 +140,7 @@ export function CaseStudies() {
                 <div className="flex flex-wrap gap-7 my-6">
                   {c.metrics.map((m) => (
                     <div key={m.l}>
-                      <div className="font-display font-semibold text-[1.7rem] tracking-tight">{m.n}</div>
+                      <div className="font-semibold text-[1.7rem] tracking-tight">{m.n}</div>
                       <div className="text-[.82rem] mt-0.5" style={{ color: 'var(--text-2)' }}>{m.l}</div>
                     </div>
                   ))}

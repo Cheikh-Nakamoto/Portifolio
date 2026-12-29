@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Reveal } from '@/components/ui/Reveal';
-import { HiCheck } from 'react-icons/hi';
+import PixelIcon from '@/components/pixel/PixelIcon';
 
 const PLANS = [
   {
@@ -61,13 +61,13 @@ export function Pricing() {
               <div className="font-display font-semibold text-[1.2rem]">{p.name}</div>
               <div className="text-[.9rem] mt-1.5 min-h-[42px]" style={{ color: 'var(--text-2)' }}>{p.desc}</div>
               <div className="flex items-baseline gap-1.5 my-6">
-                <span className="font-display font-semibold text-[2.6rem] tracking-tight">{p.amt}</span>
+                <span className="font-semibold text-[2.6rem] tracking-tight">{p.amt}</span>
                 {p.per && <span className="text-[.9rem]" style={{ color: 'var(--text-3)' }}>{p.per}</span>}
               </div>
               <ul className="flex flex-col gap-3 mb-8">
                 {p.feats.map((f) => (
                   <li key={f} className="flex gap-2.5 text-[.93rem]" style={{ color: 'var(--text-2)' }}>
-                    <HiCheck className="flex-none w-[18px] h-[18px] mt-0.5" style={{ color: 'var(--accent)' }} />
+                    <PixelIcon name="check" size={20} />
                     {f}
                   </li>
                 ))}

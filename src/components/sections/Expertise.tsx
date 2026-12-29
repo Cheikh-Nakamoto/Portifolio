@@ -2,22 +2,23 @@
 
 import React from 'react';
 import { Reveal } from '@/components/ui/Reveal';
+import PixelIcon from '@/components/pixel/PixelIcon';
 
 const ITEMS = [
   {
-    no: '01',
+    icon: 'tenants' as const,
     title: 'Isolation by design',
     desc: 'The tenant is resolved once per request, from the JWT and never from a URL parameter the user can change, and every query is scoped to it. One customer can’t read another’s data, even by accident.',
     tags: ['Tenant middleware', 'tenant_id on every table', 'Scoped repositories'],
   },
   {
-    no: '02',
+    icon: 'roles' as const,
     title: 'Roles inside each tenant',
     desc: 'Real SaaS customers have admins, managers and members. I model roles and hierarchies explicitly so permissions stay correct as organisations grow.',
     tags: ['RBAC', 'Hierarchical tenants', 'JWT & 2FA', 'Audit trail'],
   },
   {
-    no: '03',
+    icon: 'growth' as const,
     title: 'Fast as you grow',
     desc: 'Indexes that include the tenant, Redis for hot reads, and automated tests in CI so new features don’t break existing customers.',
     tags: ['PostgreSQL', 'Redis', 'Automated tests', 'Docker & CI/CD'],
@@ -30,7 +31,7 @@ export function Expertise() {
       <div className="container-px">
         <Reveal className="max-w-[760px] mb-16">
           <span className="eyebrow">How I keep tenants isolated</span>
-          <h2 className="display text-[clamp(2rem,4vw,3.1rem)] mt-4">
+          <h2 className="headline text-[clamp(1.8rem,3.4vw,2.7rem)] mt-4">
             Multi-tenancy is easy to start and hard to get right.
           </h2>
           <p className="text-[clamp(1.05rem,1.7vw,1.32rem)] mt-4" style={{ color: 'var(--text-2)' }}>
@@ -40,13 +41,13 @@ export function Expertise() {
         <Reveal>
           {ITEMS.map((item, i) => (
             <div
-              key={item.no}
-              className={`grid grid-cols-1 md:grid-cols-[40px_1fr] lg:grid-cols-[64px_1fr_1.1fr] gap-5 lg:gap-8 items-start py-8 border-t ${i === ITEMS.length - 1 ? 'border-b' : ''}`}
+              key={item.title}
+              className={`px-hover grid grid-cols-1 md:grid-cols-[48px_1fr] lg:grid-cols-[64px_1fr_1.1fr] gap-5 lg:gap-8 items-start py-8 border-t ${i === ITEMS.length - 1 ? 'border-b' : ''}`}
               style={{ borderColor: 'var(--line)' }}
             >
-              <div className="font-mono text-[.9rem] pt-1" style={{ color: 'var(--text-3)' }}>{item.no}</div>
+              <PixelIcon name={item.icon} size={48} />
               <div className="md:col-start-2 lg:col-start-2">
-                <h3 className="font-display font-semibold text-[1.32rem] tracking-tight">{item.title}</h3>
+                <h3 className="font-semibold text-[1.32rem] tracking-tight">{item.title}</h3>
               </div>
               <div className="md:col-span-2 md:col-start-2 lg:col-span-1 lg:col-start-3">
                 <p className="mb-4" style={{ color: 'var(--text-2)' }}>{item.desc}</p>

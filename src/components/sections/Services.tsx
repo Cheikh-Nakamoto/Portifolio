@@ -49,7 +49,7 @@ export function Services() {
               <div className="w-[72px] h-[72px] rounded-xl grid place-items-center" style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-line)', color: 'var(--text)' }}>
                 <PixelIcon name={icon} size={48} />
               </div>
-              <h3 className="font-display font-semibold text-[1.32rem] tracking-tight">{title}</h3>
+              <h3 className="font-semibold text-[1.32rem] tracking-tight">{title}</h3>
               <p className="text-[.95rem]" style={{ color: 'var(--text-2)' }}>{desc}</p>
               <ul className="mt-auto flex flex-col gap-2 pt-4">
                 {items.map((it) => (

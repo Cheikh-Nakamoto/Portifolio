@@ -2,6 +2,8 @@
 
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
+import Room from '@/components/pixel/Room';
+import SideCable from '@/components/pixel/SideCable';
 import { Hero } from '@/components/sections/Hero';
 import { Proof } from '@/components/sections/Proof';
 import { About } from '@/components/sections/About';
@@ -21,21 +23,36 @@ export default function Home() {
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
       <Nav />
+      <SideCable />
       <main>
         <Hero />
         <Proof />
-        <Services />
-        <Expertise />
-        <CaseStudies />
-        <Process />
-        <About />
-        <Projects />
-        <Achievements />
-        <Stack />
-        <Pricing />
-        <FAQ />
-        <CTA />
-        <Contact />
+        <Room name="api" label="API gateway">
+          <Services />
+        </Room>
+        <Room name="security" label="Security">
+          <Expertise />
+        </Room>
+        <Room name="database" label="Database">
+          <CaseStudies />
+        </Room>
+        <Room name="deploy" label="Deployment">
+          <Process />
+        </Room>
+        <Room name="workshop" label="Workshop">
+          <About />
+          <Projects />
+          <Achievements />
+        </Room>
+        <Room name="store" label="Store">
+          <Stack />
+          <Pricing />
+          <FAQ />
+        </Room>
+        <Room name="exit" label="Response">
+          <CTA />
+          <Contact />
+        </Room>
       </main>
       <Footer />
     </div>

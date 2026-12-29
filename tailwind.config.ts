@@ -8,7 +8,10 @@ const config: Config = {
   ],
   darkMode: 'class',
   theme: {
+    // Pixel world: no curve anywhere, and lines two pixels thick.
+    borderRadius: { none: '0', DEFAULT: '0', lg: '0', xl: '0', full: '0' },
     extend: {
+      borderWidth: { DEFAULT: '2px' },
       fontFamily: {
         sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],

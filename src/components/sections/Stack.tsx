@@ -52,7 +52,7 @@ export function Stack() {
           {CATEGORIES.map((cat) => (
             <div key={cat.title} className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4 md:gap-8 py-8 border-t" style={{ borderColor: 'var(--line)' }}>
               <div>
-                <h3 className="font-display font-semibold text-[1.05rem]">{cat.title}</h3>
+                <h3 className="font-semibold text-[1.05rem]">{cat.title}</h3>
                 <div className="font-mono text-[.78rem] mt-1" style={{ color: 'var(--text-3)' }}>{cat.sub}</div>
               </div>
               <div className="flex flex-wrap content-start gap-2.5">

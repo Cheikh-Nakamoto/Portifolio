@@ -41,7 +41,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className="w-full bg-transparent border-0 text-left flex items-center justify-between gap-5 py-5 font-display font-semibold text-[1.12rem]"
+        className="w-full bg-transparent border-0 text-left flex items-center justify-between gap-5 py-5 font-semibold text-[1.12rem]"
         style={{ color: 'var(--text)' }}
       >
         {q}

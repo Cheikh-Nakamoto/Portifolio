@@ -1,7 +1,7 @@
 import React from 'react';
-import { SECTION_ICONS, STACK_ICONS, type PixelIconName } from './icons';
+import { SECTION_ICONS, STACK_ICONS, UI_ICONS, type PixelIconName } from './icons';
 
-const ICONS: Record<PixelIconName, string> = { ...STACK_ICONS, ...SECTION_ICONS };
+const ICONS: Record<PixelIconName, string> = { ...STACK_ICONS, ...SECTION_ICONS, ...UI_ICONS };
 
 const LAYER_CLASS: Record<string, string> = {
   X: 'px-ink',
