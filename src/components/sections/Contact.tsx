@@ -69,7 +69,7 @@ export function Contact() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const inputClass = 'font-sans text-[.98rem] rounded-xl px-[15px] py-[13px] border outline-none transition-colors';
+  const inputClass = 'font-sans text-[.98rem] rounded-xl px-[15px] py-[13px] border transition-colors';
   const inputStyle = { background: 'var(--bg-2)', borderColor: 'var(--line-2)', color: 'var(--text)' } as const;
 
   return (
@@ -89,7 +89,7 @@ export function Contact() {
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="flex items-center gap-4 rounded-xl border p-5 transition-all duration-200 hover:translate-x-1"
+                  className="flex items-center gap-4 rounded-xl border p-5 transition-transform duration-200 hover:translate-x-1"
                   style={{ borderColor: 'var(--line)', background: 'var(--bg-2)' }}
                 >
                   <span className="flex-none w-[42px] h-[42px] rounded-lg border grid place-items-center" style={{ borderColor: 'var(--line-2)', color: 'var(--text)' }}>
@@ -130,11 +130,11 @@ export function Contact() {
               <button type="submit" disabled={status === 'loading'} className="btn btn-primary btn-block disabled:opacity-50">
                 {status === 'loading' ? 'Sending…' : <>Send message <span className="arrow">→</span></>}
               </button>
-              <p className="font-mono text-center text-[.78rem] mt-3.5" style={{ color: status === 'error' ? 'var(--accent)' : status === 'success' ? 'var(--accent)' : 'var(--text-3)' }}>
+              <p role="status" className="font-mono text-center text-[.78rem] mt-3.5" style={{ color: status === 'error' ? 'var(--accent)' : status === 'success' ? 'var(--accent)' : 'var(--text-3)' }}>
                 {status === 'success'
                   ? 'Thanks! I’ll reply within 24 hours.'
                   : status === 'error'
-                    ? 'Email is not configured, please write to me directly.'
+                    ? `Message not sent. Please write to ${siteConfig.links.email}`
                     : 'Reply within 24h, your details stay confidential'}
               </p>
             </form>

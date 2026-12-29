@@ -38,7 +38,7 @@ export function Projects() {
               <div className="flex items-center justify-between gap-4">
                 <h3 className="font-display font-semibold text-[1.18rem]">{p.name}</h3>
                 <span
-                  className="transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   style={{ color: 'var(--text-3)' }}
                 >
                   <HiOutlineArrowUpRight className="w-5 h-5 group-hover:text-[var(--accent)]" />

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
 
 const FACTS = [
@@ -16,7 +17,7 @@ export function About() {
         <div className="grid grid-cols-1 md:grid-cols-[.9fr_1.1fr] gap-12 lg:gap-20 items-center">
           <Reveal>
             <div className="ph aspect-[4/5] rounded-[18px]">
-              <img className="w-full h-full object-cover" src="/portrait.jpg" alt="Cheikh Mounirou Coly Diouf" />
+              <Image className="object-cover" src="/portrait.jpg" alt="Cheikh Mounirou Coly Diouf" fill sizes="(max-width: 768px) 100vw, 45vw" />
             </div>
           </Reveal>
           <Reveal delay={0.1}>

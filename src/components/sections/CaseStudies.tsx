@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
 
 // Each case is told as Situation → Complication → Action → Result.
@@ -115,7 +116,7 @@ export function CaseStudies() {
                     <figcaption className="font-mono text-[.76rem]" style={{ color: 'var(--text-3)' }}>▶ {c.video.caption}</figcaption>
                   </figure>
                 ) : (
-                  <div className="ph aspect-[4/3]"><span className="ph__label"><img className="w-full h-full aspect-video object-contain" src={c.media} alt={c.title} /></span></div>
+                  <div className="ph p-4 aspect-[4/3]"><Image className="w-full h-auto rounded-lg border" style={{ borderColor: 'var(--line-2)' }} src={c.media} alt={`Screenshot of ${c.title}`} width={1807} height={928} sizes="(max-width: 768px) 100vw, 50vw" /></div>
                 )}
               </div>
               <div>

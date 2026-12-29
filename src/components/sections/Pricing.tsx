@@ -53,7 +53,7 @@ export function Pricing() {
               {p.featured && (
                 <span
                   className="absolute -top-[11px] left-8 font-mono text-[.7rem] tracking-[.08em] uppercase px-3 py-1 rounded-full"
-                  style={{ background: 'var(--accent)', color: 'var(--accent-ink)' }}
+                  style={{ background: 'var(--accent-fill)', color: 'var(--accent-ink)' }}
                 >
                   Most common
                 </span>

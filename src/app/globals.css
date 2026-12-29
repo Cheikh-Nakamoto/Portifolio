@@ -9,8 +9,8 @@
 
 @layer base {
   :root {
-    /* accent — terracotta raffiné */
-    --accent: #c2703d;
+    /* accent terracotta : --accent est défini par thème, pour rester lisible sur chaque fond */
+    --accent-fill: #a85a2b; /* fond des boutons : 5:1 avec le blanc */
     --accent-ink: #ffffff;
     --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
     --accent-line: color-mix(in srgb, var(--accent) 38%, transparent);
@@ -30,7 +30,10 @@
     --line-2: rgba(255, 255, 255, .14);
     --text: #f3f5f8;
     --text-2: #a7b0bc;
-    --text-3: #6b7482;
+    --text-3: #838d9b;
+    --accent: #c2703d;
+    --accent-inv: #a85a2b;
+    --code-str: #7ec699;
     --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
   }
 
@@ -44,14 +47,24 @@
     --line-2: rgba(16, 18, 22, .18);
     --text: #14161a;
     --text-2: #4d555f;
-    --text-3: #8b939d;
+    --text-3: #646c76;
+    --accent: #a85a2b;
+    --accent-inv: #c2703d;
+    --code-str: #2f7a4d;
     --shadow: 0 24px 60px -28px rgba(16, 18, 22, .22);
   }
 
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 84px;
     overflow-x: clip;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   body {
@@ -74,7 +87,7 @@
   }
 
   ::selection {
-    background: var(--accent);
+    background: var(--accent-fill);
     color: var(--accent-ink);
   }
 }
@@ -125,8 +138,8 @@
     transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
   }
   .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--accent); color: var(--accent-ink); }
-  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
+  .btn-primary { background: var(--accent-fill); color: var(--accent-ink); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent-fill) 88%, #000); }
   .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
   .btn-ghost:hover { border-color: var(--text-3); background: var(--bg-2); }
   .btn-block { width: 100%; }
@@ -209,12 +222,6 @@
   .text-faint { color: var(--text-3); }
 }
 
-/* ---------- Reveal-on-scroll (mirrors design's scroll reveal) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-  .reveal.in { opacity: 1; transform: none; }
-}
-
 /* ---------- Hero availability pulse ---------- */
 .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; position: relative; }
 .pulse-dot::after {
@@ -224,15 +231,49 @@
   border-radius: 50%;
   border: 1px solid #22c55e;
   opacity: .5;
-  animation: pulse-ring 2.4s var(--ease) infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-dot::after { animation: pulse-ring 2.4s var(--ease) infinite; }
 }
 @keyframes pulse-ring {
   0% { transform: scale(.6); opacity: .7; }
   100% { transform: scale(1.8); opacity: 0; }
 }
 
-/* ---------- FAQ accordion ---------- */
-.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s var(--ease); }
+/* ---------- Pixel icons ---------- */
+.pixel-icon { flex: none; display: block; }
+.px-ink { fill: currentColor; }
+.px-dim { fill: currentColor; opacity: .4; }
+.px-accent { fill: var(--accent); }
+
+/* Everything moves in steps, never eased: that is what makes it read as pixel art. */
+@keyframes px-blink { 0%, 24% { opacity: .2; } 25%, 100% { opacity: 1; } }
+@keyframes px-rise { from { transform: translateY(1px); } to { transform: translateY(-3px); } }
+@keyframes energy-core { to { background-position-x: -5376px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-hover:hover .px-seq, .card-hover:focus-within .px-seq { animation: px-blink 1.2s step-end infinite; }
+  .card-hover:hover .px-up, .card-hover:focus-within .px-up { animation: px-rise .8s steps(4, jump-none) infinite; }
+  .px-seq.px-seq-2 { animation-delay: .2s !important; }
+  .px-seq.px-seq-3 { animation-delay: .4s !important; }
+  /* No hover on touch screens: the icons run slowly by themselves. */
+  @media (hover: none) {
+    .px-seq { animation: px-blink 2.8s step-end infinite; }
+    .px-up { animation: px-rise 2s steps(4, jump-none) infinite; }
+  }
+}
+
+/* Sprite sheet: 24 frames of 112x100, shown at 2x. A dark screen in both themes, since the glow needs it. */
+.energy-core {
+  width: 224px;
+  height: 200px;
+  border-radius: 16px;
+  background: #101216 url('/pixel/energy-core.png') -1120px 0 / 5376px 200px no-repeat;
+  image-rendering: pixelated;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .energy-core { background-position-x: 0; animation: energy-core 2.4s steps(24) infinite; }
+}
 
 /* ---------- Pinned parallax intro (hero) ----------
    Default: normal hero, no mask. The pinned zoom-reveal only runs on

@@ -2,29 +2,30 @@
 
 import React from 'react';
 import { Reveal } from '@/components/ui/Reveal';
-import { HiOutlineServer, HiOutlineShieldCheck, HiOutlineCube, HiOutlineCloud } from 'react-icons/hi';
+import PixelIcon from '@/components/pixel/PixelIcon';
+import type { SectionIcon } from '@/components/pixel/icons';
 
-const SERVICES = [
+const SERVICES: { icon: SectionIcon; title: string; desc: string; items: string[] }[] = [
   {
-    icon: HiOutlineServer,
+    icon: 'server',
     title: 'Multi-tenant SaaS backend',
     desc: 'A backend where every customer’s data stays separate, from the first tenant to the thousandth.',
     items: ['Tenant isolation strategy (shared schema, schema or DB per tenant)', 'PostgreSQL data model with tenant_id everywhere', 'Tenant hierarchies & onboarding'],
   },
   {
-    icon: HiOutlineCube,
+    icon: 'api',
     title: 'REST APIs in Spring Boot or Go',
     desc: 'Clean, versioned, documented APIs your front-end and integrations can rely on.',
     items: ['Java 17 / Spring Boot 3 or Go (Gin, chi)', 'Documented, versioned endpoints', 'Automated tests in CI'],
   },
   {
-    icon: HiOutlineShieldCheck,
+    icon: 'shield',
     title: 'Auth, roles & security',
     desc: 'Make sure users only ever see what their tenant and role allow.',
     items: ['JWT auth & 2FA', 'Role-based access control (RBAC)', 'Audit trail of sensitive actions'],
   },
   {
-    icon: HiOutlineCloud,
+    icon: 'cloud',
     title: 'Deploy, monitor & scale',
     desc: 'Ship the backend with confidence and know when something breaks.',
     items: ['Docker & CI/CD (Jenkins, GitHub Actions)', 'Redis caching for hot paths', 'Prometheus & Grafana monitoring'],
@@ -43,10 +44,10 @@ export function Services() {
           </p>
         </Reveal>
         <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES.map(({ icon: Icon, title, desc, items }) => (
+          {SERVICES.map(({ icon, title, desc, items }) => (
             <div key={title} className="card card-hover flex flex-col gap-4 h-full">
-              <div className="w-[46px] h-[46px] rounded-xl grid place-items-center" style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-line)', color: 'var(--accent)' }}>
-                <Icon className="w-[22px] h-[22px]" />
+              <div className="w-[72px] h-[72px] rounded-xl grid place-items-center" style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-line)', color: 'var(--text)' }}>
+                <PixelIcon name={icon} size={48} />
               </div>
               <h3 className="font-display font-semibold text-[1.32rem] tracking-tight">{title}</h3>
               <p className="text-[.95rem]" style={{ color: 'var(--text-2)' }}>{desc}</p>

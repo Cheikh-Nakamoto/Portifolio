@@ -29,7 +29,13 @@ export function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   const closeMenu = () => setOpen(false);
@@ -74,7 +80,9 @@ export function Nav() {
             <a href="#contact" className="btn btn-primary hidden lg:inline-flex">Hire me <span className="arrow">→</span></a>
             <button
               onClick={() => setOpen((v) => !v)}
-              aria-label="Open menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="mobileMenu"
               className="md:hidden w-[42px] h-[42px] rounded-[10px] border grid place-items-center"
               style={{ borderColor: 'var(--line-2)', color: 'var(--text)' }}
             >
@@ -86,7 +94,8 @@ export function Nav() {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-[99] flex flex-col justify-center gap-6 px-8 transition-transform duration-400 md:hidden ${open ? 'translate-y-0' : '-translate-y-full'}`}
+        id="mobileMenu"
+        className={`fixed inset-0 z-[99] flex flex-col justify-center gap-6 px-8 transition-[transform,visibility] duration-300 md:hidden ${open ? 'visible translate-y-0' : 'invisible -translate-y-full'}`}
         style={{ background: 'var(--bg)' }}
       >
         {LINKS.concat([{ href: '#contact', label: 'Contact' }]).map((l) => (

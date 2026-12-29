@@ -18,7 +18,7 @@ if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 const INTRO_QUERY = '(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)';
 
 const k = { color: 'var(--accent)' };
-const s = { color: '#7ec699' };
+const s = { color: 'var(--code-str)' };
 const c = { color: 'var(--text-3)' };
 
 export function Hero() {
@@ -66,7 +66,7 @@ export function Hero() {
       <div className="intro-sticky">
       <div id="heroContent" className="container-px w-full">
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_.85fr] gap-12 lg:gap-20 items-center">
-          <Reveal>
+          <div>
             <span
               className="inline-flex items-center gap-2.5 font-mono text-[.8rem] rounded-full border px-3.5 py-[7px] mb-6"
               style={{ color: 'var(--text-2)', borderColor: 'var(--line-2)' }}
@@ -96,7 +96,7 @@ export function Hero() {
                 </div>
               ))}
             </div>
-          </Reveal>
+          </div>
 
           <Reveal delay={0.1}>
             <div className="rounded-[18px] border overflow-hidden" style={{ background: 'var(--bg-2)', borderColor: 'var(--line)', boxShadow: 'var(--shadow)' }}>

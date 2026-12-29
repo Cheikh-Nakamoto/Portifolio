@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useId, useState } from 'react';
 import { Reveal } from '@/components/ui/Reveal';
 
 const QUESTIONS = [
@@ -32,17 +32,21 @@ const QUESTIONS = [
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const id = useId();
 
   return (
     <div className="border-b" style={{ borderColor: 'var(--line)' }}>
       <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
         onClick={() => setOpen((v) => !v)}
         className="w-full bg-transparent border-0 text-left flex items-center justify-between gap-5 py-5 font-display font-semibold text-[1.12rem]"
         style={{ color: 'var(--text)' }}
       >
         {q}
         <span
+          aria-hidden="true"
           className="flex-none w-6 h-6 rounded-full border grid place-items-center text-[1rem] leading-none transition-transform duration-300"
           style={{
             borderColor: open ? 'var(--accent-line)' : 'var(--line-2)',
@@ -54,11 +58,14 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         </span>
       </button>
       <div
-        ref={ref}
-        className="overflow-hidden transition-[max-height] duration-300 ease-[cubic-bezier(.22,.61,.36,1)]"
-        style={{ maxHeight: open ? (ref.current?.scrollHeight ?? 400) : 0 }}
+        id={id}
+        className={`grid transition-[grid-template-rows,visibility] duration-300 ease-[cubic-bezier(.22,.61,.36,1)] ${
+          open ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'
+        }`}
       >
-        <p className="pb-5 max-w-[680px]" style={{ color: 'var(--text-2)' }}>{a}</p>
+        <div className="overflow-hidden">
+          <p className="pb-5 max-w-[680px]" style={{ color: 'var(--text-2)' }}>{a}</p>
+        </div>
       </div>
     </div>
   );
